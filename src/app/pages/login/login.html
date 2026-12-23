@@ -93,10 +93,15 @@
         <button
           type="submit"
           class="btn-login"
-          [disabled]="loginForm.invalid"
+          [disabled]="loginForm.invalid || cargando"
         >
-          <span>Iniciar sesión</span>
-          <i class="bi bi-arrow-right"></i>
+          @if (cargando) {
+            <span>Validando...</span>
+            <span class="spinner-border spinner-border-sm" role="status"></span>
+          } @else {
+            <span>Iniciar sesión</span>
+            <i class="bi bi-arrow-right"></i>
+          }
         </button>
 
       </form>
